@@ -35,7 +35,7 @@
     {
       "id": "a115de75d3ef",
       "name": "ILMA Hourly Optimizer",
-      "schedule": "0 * * * *",
+      "schedule": {},
       "enabled": false,
       "prompt": "Run comprehensive ILMA system optimization \u2014 Hermes update, capability scan, auto-wire, workflow/pipeline E2E check, wiring verification, health check, self-improvement cycle, git sync.\n\nExecute:\n```\ncd /root/.hermes/profiles/ilma && python3 ilma_optimizer_daemon.py\n```\n\nThe daemon handles all 8 steps internally. Report only the final summary output.",
       "skills": [],
@@ -88,5 +88,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-11-30T00:00:57.494010+07:00"
+  "updated_at": "2026-11-30T03:40:53.358326+07:00"
 }
