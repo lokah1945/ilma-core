@@ -501,6 +501,7 @@ as complete while required questions remain open.
 ## Session References (Auto-Generated)
 
 - [references/speedtest-ookla-binary-analysis.md](references/speedtest-ookla-binary-analysis.md) — 2026-11-26: Official speedtest CLI binary analysis via objdump + cross-ref with repo TypeScript impl + GDB batch analysis
+- [references/speedtest-backend-comparison.md](references/speedtest-backend-comparison.md) — 2026-11-29: Cloudflare vs Ookla vs M-Lab (NDT7) backend architecture comparison via live HTTP endpoints, browser CDP, open source repos, and web search
 
 ## Finish the task
 
