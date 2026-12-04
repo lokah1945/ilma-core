@@ -25,8 +25,8 @@
       "last_run": null,
       "last_error": "RuntimeError: HTTP 400: Validation: Unsupported parameter(s): `think`",
       "status": "pending",
-      "next_run_at": "2026-12-04T09:00:00+07:00",
-      "last_run_at": "2026-12-03T09:00:40.684270+07:00",
+      "next_run_at": "2026-12-05T09:00:00+07:00",
+      "last_run_at": "2026-12-04T09:01:10.429796+07:00",
       "last_status": "error",
       "last_delivery_error": null,
       "fire_claim": null,
@@ -88,5 +88,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-12-04T00:00:57.105233+07:00"
+  "updated_at": "2026-12-04T09:01:10.430845+07:00"
 }
