@@ -25,8 +25,8 @@
       "last_run": null,
       "last_error": "RuntimeError: Connection error.",
       "status": "pending",
-      "next_run_at": "2026-12-07T09:00:00+07:00",
-      "last_run_at": "2026-12-06T09:01:32.244021+07:00",
+      "next_run_at": "2026-12-08T09:00:00+07:00",
+      "last_run_at": "2026-12-07T09:01:01.503992+07:00",
       "last_status": "error",
       "last_delivery_error": null,
       "fire_claim": null,
@@ -88,5 +88,5 @@
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-12-07T00:00:20.428786+07:00"
+  "updated_at": "2026-12-07T09:01:01.505826+07:00"
 }
