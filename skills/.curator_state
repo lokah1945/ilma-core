@@ -1,9 +1,9 @@
 {
-  "last_report_path": "/root/.hermes/profiles/ilma/logs/curator/20261205-134538",
-  "last_run_at": "2026-12-05T13:45:38.257142+00:00",
-  "last_run_duration_seconds": 4.176312,
-  "last_run_summary": "auto: 2 marked stale, 2 archived; llm: skipped (consolidation off)",
+  "last_report_path": "/root/.hermes/profiles/ilma/logs/curator/20261212-134746",
+  "last_run_at": "2026-12-12T13:47:46.334105+00:00",
+  "last_run_duration_seconds": 4.616084,
+  "last_run_summary": "auto: 4 marked stale, 4 archived; llm: skipped (consolidation off)",
   "last_run_summary_shown_at": "2026-06-27T00:34:51.481529+00:00",
   "paused": false,
-  "run_count": 30
+  "run_count": 31
 }
