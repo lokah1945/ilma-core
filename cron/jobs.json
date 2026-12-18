@@ -80,13 +80,13 @@
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
-      "next_run_at": "2026-12-18T12:00:00+07:00",
+      "next_run_at": "2026-12-19T00:00:00+07:00",
       "skill": null,
-      "last_run_at": "2026-12-18T00:00:53.033654+07:00",
+      "last_run_at": "2026-12-18T12:01:07.075989+07:00",
       "last_status": "ok",
       "last_delivery_error": null,
       "fire_claim": null
     }
   ],
-  "updated_at": "2026-12-18T09:02:03.551857+07:00"
+  "updated_at": "2026-12-18T12:01:07.076982+07:00"
 }
