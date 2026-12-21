@@ -37,7 +37,7 @@
       "name": "ILMA Hourly Optimizer",
       "schedule": {},
       "enabled": false,
-      "prompt": "Run comprehensive ILMA system optimization \u2014 Hermes update, capability scan, auto-wire, workflow/pipeline E2E check, wiring verification, health check, self-improvement cycle, git sync.\n\nExecute:\n```\ncd /root/.hermes/profiles/ilma && python3 ilma_optimizer_daemon.py\n```\n\nThe daemon handles all 8 steps internally. Report only the final summary output.",
+      "prompt": "Run comprehensive ILMA system optimization — Hermes update, capability scan, auto-wire, workflow/pipeline E2E check, wiring verification, health check, self-improvement cycle, git sync.\n\nExecute:\n```\ncd /root/.hermes/profiles/ilma && python3 ilma_optimizer_daemon.py\n```\n\nThe daemon handles all 8 steps internally. Report only the final summary output.",
       "skills": [],
       "skill": null,
       "model": null,
@@ -80,13 +80,20 @@
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
-      "next_run_at": "2026-12-22T00:00:00+07:00",
+      "next_run_at": "2026-12-22T12:00:00+07:00",
       "skill": null,
-      "last_run_at": "2026-12-21T12:00:25.901237+07:00",
+      "last_run_at": "2026-12-22T00:01:12.182908+07:00",
       "last_status": "ok",
       "last_delivery_error": null,
-      "fire_claim": null
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-12-22T00:00:00+07:00",
+        "dispatched_at": "2026-12-22T00:00:59.133781+07:00",
+        "lateness_seconds": 59.1,
+        "kind": "on_time"
+      },
+      "failure_streak": 0
     }
   ],
-  "updated_at": "2026-12-21T12:00:25.902603+07:00"
+  "updated_at": "2026-12-22T00:01:12.217381+07:00"
 }
