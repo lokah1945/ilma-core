@@ -243,5 +243,23 @@ fi
 | `fatal: Authentication failed` | Cached credentials may be stale — run `git credential reject` then re-authenticate |
 | `ssh: connect to host github.com port 22: Connection refused` | Try SSH over HTTPS port: add `Host github.com` with `Port 443` and `Hostname ssh.github.com` to `~/.ssh/config` |
 | Credentials not persisting | Check `git config --global credential.helper` — must be `store` or `cache` |
-| Multiple GitHub accounts | Use SSH with different keys per host alias in `~/.ssh/config`, or per-repo credential URLs |
+| Multiple GitHub accounts | See "Multi-account PAT file" below; or SSH host aliases per key |
+| `PATCH /user` → 403 "Resource not accessible by personal access token" | Token lacks user-profile write (fine-grained: Profile; classic: `user`). Tell user to edit at github.com/settings/profile or extend token scope — don't retry |
+| raw.githubusercontent.com shows old content after push | CDN cache (minutes). Verify via API instead: `gh api repos/O/R/readme -H 'Accept: application/vnd.github.raw'` or `git fetch && git status -sb` |
+
+## Multi-account PAT file (this host)
+
+`/root/.credential/github.pat.json` holds tokens per account at `$.tokens.<username>` (accounts list at `$.accounts`, e.g. smahud, lokah1945). Default `gh` login is a different account — when the user names an account ("repo saya akun smahud"), use that account's token per command; never overwrite the global gh login and never print the token.
+
+```bash
+T=$(python3 -c "import json;print(json.load(open('/root/.credential/github.pat.json'))['tokens']['smahud'])")
+GH_TOKEN=$T gh api user -q .login            # confirm identity first
+GH_TOKEN=$T gh repo list smahud --limit 300 --json name,isPrivate,viewerPermission
+# push without persisting creds:
+git -c credential.helper= -c credential.helper="!f(){ echo username=smahud; echo password=$T; };f" push origin HEAD
+# commit as that account:
+git -c user.name="Huda Choirul Anam" -c user.email="smahud@users.noreply.github.com" commit -am "..."
+```
+
+Inspect the JSON by printing key paths only (mask strings >30 chars) — never `cat` it. `gh repo list --json` has no `visibility` field; use `isPrivate`.
 | `gh: command not found` + no sudo | Use git-only Method 1 above — no installation needed |

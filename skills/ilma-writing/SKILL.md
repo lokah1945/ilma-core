@@ -15,6 +15,7 @@ Reference guides for ILMA's writing capability across blog, video script, and lo
 - `ilma-writing-outlines.md` — Outline architecture for longform
 - `ilma-writing-seo-guide.md` — SEO optimization patterns
 - `xai-image-generation.md` — xAI image generation integration
+- `github-profile-readme.md` — Owner's GitHub profile/career README: structure, role positioning, no fabricated claims
 
 ## Usage
 
