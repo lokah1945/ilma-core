@@ -11,7 +11,7 @@
     "channelProtocol": 3,
     "forwardOnly": true
   },
-  "ts": 1797951753.0470808,
+  "ts": 1798104427.4761684,
   "status": {
     "supported": true,
     "hermesRoot": "/root/.hermes/hermes-agent",
@@ -21,10 +21,10 @@
     "currentBranch": "main",
     "dirty": true,
     "channel": "stable",
-    "fetchedAt": 1797951753047,
-    "targetSha": "a6a705983d77be85fa50121eb5f7768f4f6c321d",
+    "fetchedAt": 1798104427476,
+    "targetSha": "064c0c9df2d1df27a813b5978bcd11fd757dcb2d",
     "updateAvailable": true,
-    "sourceVersion": "1.0.8",
+    "sourceVersion": "1.1.0",
     "buildId": null,
     "aheadOfRelease": false,
     "rollback": false

@@ -25,17 +25,20 @@
       "last_run": null,
       "last_error": null,
       "status": "pending",
-      "next_run_at": "2026-12-24T09:00:00+07:00",
+      "next_run_at": "2026-12-25T09:00:00+07:00",
       "last_run_at": "2026-12-23T09:01:25.641390+07:00",
       "last_status": "ok",
       "last_delivery_error": null,
-      "fire_claim": null,
+      "fire_claim": {
+        "at": "2026-12-24T16:27:04.630764+07:00",
+        "by": "debian:1006:49baea23d72942cdba81275fd15a815d"
+      },
       "state": "scheduled",
       "last_dispatch": {
-        "scheduled_at": "2026-12-23T09:00:00+07:00",
-        "dispatched_at": "2026-12-23T09:00:32.493102+07:00",
-        "lateness_seconds": 32.5,
-        "kind": "on_time"
+        "scheduled_at": "2026-12-24T09:00:00+07:00",
+        "dispatched_at": "2026-12-24T16:26:58.623342+07:00",
+        "lateness_seconds": 26818.6,
+        "kind": "catch_up"
       },
       "failure_streak": 0,
       "canonical_completions": [
@@ -90,20 +93,20 @@
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
-      "next_run_at": "2026-12-24T00:00:00+07:00",
+      "next_run_at": "2026-12-25T00:00:00+07:00",
       "skill": null,
-      "last_run_at": "2026-12-23T12:00:59.017810+07:00",
+      "last_run_at": "2026-12-24T16:27:18.448906+07:00",
       "last_status": "ok",
       "last_delivery_error": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-23T12:00:00+07:00",
-        "dispatched_at": "2026-12-23T12:00:46.205860+07:00",
-        "lateness_seconds": 46.2,
-        "kind": "on_time"
+        "scheduled_at": "2026-12-24T00:00:00+07:00",
+        "dispatched_at": "2026-12-24T16:26:58.623342+07:00",
+        "lateness_seconds": 59218.6,
+        "kind": "catch_up"
       },
       "failure_streak": 0
     }
   ],
-  "updated_at": "2026-12-23T12:00:59.043077+07:00"
+  "updated_at": "2026-12-24T16:27:18.500926+07:00"
 }
