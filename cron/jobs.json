@@ -30,7 +30,7 @@
       "last_status": "ok",
       "last_delivery_error": null,
       "fire_claim": {
-        "at": "2026-12-24T16:27:04.630764+07:00",
+        "at": "2026-12-24T16:28:04.654957+07:00",
         "by": "debian:1006:49baea23d72942cdba81275fd15a815d"
       },
       "state": "scheduled",
@@ -108,5 +108,5 @@
       "failure_streak": 0
     }
   ],
-  "updated_at": "2026-12-24T16:27:18.500926+07:00"
+  "updated_at": "2026-12-24T16:28:04.657344+07:00"
 }
