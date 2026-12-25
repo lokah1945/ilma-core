@@ -90,20 +90,20 @@
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
-      "next_run_at": "2026-12-25T12:00:00+07:00",
+      "next_run_at": "2026-12-26T00:00:00+07:00",
       "skill": null,
-      "last_run_at": "2026-12-25T00:01:13.257961+07:00",
+      "last_run_at": "2026-12-25T12:00:40.602725+07:00",
       "last_status": "ok",
       "last_delivery_error": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-25T00:00:00+07:00",
-        "dispatched_at": "2026-12-25T00:00:58.512514+07:00",
-        "lateness_seconds": 58.5,
+        "scheduled_at": "2026-12-25T12:00:00+07:00",
+        "dispatched_at": "2026-12-25T12:00:28.424408+07:00",
+        "lateness_seconds": 28.4,
         "kind": "on_time"
       },
       "failure_streak": 0
     }
   ],
-  "updated_at": "2026-12-25T09:01:38.879467+07:00"
+  "updated_at": "2026-12-25T12:00:40.623789+07:00"
 }
