@@ -1,0 +1,56 @@
+# Claude Code 401 Unauthorized Fix — 2026-11-01
+
+## Context
+After merging wrapper config + agent-enhancements hooks into `/root/.claude/settings.json`, Claude Code requests to wrapper-nvidia (port 9101) returned `401 Unauthorized`.
+
+## Root Cause
+The merged settings.json contained stale auth tokens from the legacy `settings.json.wrapper`:
+```json
+"ANTHROPIC_AUTH_TOKEN": "bearer-token-clone",
+"ANTHROPIC_API_KEY": "bearer-token-clone"
+```
+
+But wrapper-nvidia's `.env` has:
+```
+BEARER_TOKEN=wrapper-local-key
+```
+
+**Claude Code was sending `bearer-token-clone`** → wrapper rejected with 401.
+
+## Evidence from wrapper-nvidia logs
+```
+INFO: 127.0.0.1:36516 - "POST /v1/messages?beta=true HTTP/1.1" 401 Unauthorized  ← OLD (wrong token)
+...
+INFO: 127.0.0.1:36516 - "POST /v1/messages?beta=true HTTP/1.1" 200 OK             ← NEW (fixed token)
+```
+
+## Fix Applied
+Updated `/root/.claude/settings.json`:
+- `ANTHROPIC_AUTH_TOKEN: "wrapper-local-key"` ✅
+- `ANTHROPIC_API_KEY: "wrapper-local-key"` ✅
+
+## Verification
+```bash
+# Both endpoints now work with correct token
+curl /v1/messages?beta=true -H "Authorization: Bearer wrapper-local-key"  → 200 OK
+curl /v1/messages         -H "Authorization: Bearer wrapper-local-key"  → 200 OK
+curl /v1/chat/completions -H "Authorization: Bearer wrapper-local-key"  → 200 OK
+```
+
+## Key Lessons
+1. **Wrapper auth token is LOCAL to the wrapper** — `BEARER_TOKEN` in each wrapper's `.env` (default `wrapper-local-key`). It is NOT the upstream provider API key.
+2. **Claude Code `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` must match the wrapper's `BEARER_TOKEN`**, not the NVIDIA API key (`nvapi-...`).
+3. When merging configs, verify the auth token against the ACTIVE wrapper's `.env`, not the legacy config file.
+4. Port 9101 binding `0.0.0.0` — exposed to LAN. Consider `127.0.0.1` only if security concern.
+
+## Port Mapping Reference
+| Wrapper | Port | BEARER_TOKEN | Use Case |
+|---------|------|--------------|----------|
+| wrapper-nvidia-python | 9101 | wrapper-local-key | NVIDIA NIM (active) |
+| wrapper-nous | 9102 | wrapper-local-key | OpenRouter/Nous |
+| wrapper-opencode | 9103 | wrapper-local-key | OpenCode/Zen |
+| wrapper-blackbox | 9104 | wrapper-local-key | Blackbox AI |
+
+## Related
+- `references/claude-code-wrapper-config-merge.md` — the merge that introduced the stale token
+- `references/opencode-config-fix-2026-11-01.md` — port mapping reference
