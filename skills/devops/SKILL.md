@@ -39,9 +39,9 @@ timeout 5 bash -c "echo >/dev/tcp/$${TARGET}/$${DB_PORT}" && echo "DB accessible
 ```
 
 ### SSH Credential Discovery Pattern
-- Check: `/root/credential/*.pem`, `/root/.ssh/id_*`, `*.pem` files
-- Common usernames: `root`, project name
-- Known deployer key: `smahud.pem` for FullStack VPS
+- Keys live in `/root/.credential/*.pem` (dot-dir); also check `/root/.ssh/id_*`.
+- The key named in `vps_project.json` can be stale — on `Permission denied`, loop every pem × {root, project user} with `-o BatchMode=yes -o ConnectTimeout=8` and use the first that prints OK. SiakadServer .253 accepts `lokah1945.pem` / `smahud1945.pem` as root.
+- Probe TCP 22 first (`timeout 5 bash -c "</dev/tcp/IP/22"`); "no route to host" means network, not key.
 
 ### Multi-Service Webapp Mapping (Port 3000-3210)
 - **Port 3100**: PreLandingAds (Next.js)
@@ -139,6 +139,7 @@ systemctl restart <project>
 
 ## References
 
+- `references/geofeed-maintenance.md` — locate/edit/verify the YAPSI geofeed CSV (format, backup, Cloudflare cache-buster)
 - `references/database-port-discovery.md` — Non-standard DB port discovery patterns
 - `references/freellmapi-docker-install.md` — FreeLLMAPI install on 397x-398x port range using `docker run` (bypasses Compose v1 + SDK 5.x conflict)
 - `references/freellmapi-multi-provider.md` — FreeLLMAPI provider matrix, free tiers, routing strategies
