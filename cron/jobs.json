@@ -25,15 +25,18 @@
       "last_run": null,
       "last_error": null,
       "status": "pending",
-      "next_run_at": "2026-12-29T09:00:00+07:00",
+      "next_run_at": "2026-12-30T09:00:00+07:00",
       "last_run_at": "2026-12-28T09:01:46.921685+07:00",
       "last_status": "ok",
       "last_delivery_error": null,
-      "fire_claim": null,
+      "fire_claim": {
+        "at": "2026-12-29T09:00:57.348177+07:00",
+        "by": "debian:1016:4248cb0975434461a1d1eb99863938e6"
+      },
       "state": "scheduled",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T09:00:00+07:00",
-        "dispatched_at": "2026-12-28T09:00:53.670517+07:00",
+        "scheduled_at": "2026-12-29T09:00:00+07:00",
+        "dispatched_at": "2026-12-29T09:00:53.714269+07:00",
         "lateness_seconds": 53.7,
         "kind": "on_time"
       },
@@ -105,5 +108,5 @@
       "failure_streak": 0
     }
   ],
-  "updated_at": "2026-12-29T00:01:07.100219+07:00"
+  "updated_at": "2026-12-29T09:00:57.349590+07:00"
 }
