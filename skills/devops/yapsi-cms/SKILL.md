@@ -1,6 +1,6 @@
 ---
 name: yapsi-cms
-description: Use when touching YAPSI site CMS. Edit, release, post.
+description: Use when touching YAPSI CMS. Post, image, publish.
 ---
 
 # YAPSI Darussalam CMS (www.yapsidarussalam.or.id)
@@ -19,6 +19,16 @@ Custom Next.js 16 flat-file CMS (not WordPress). Source: `/root/project/yapsi-la
 
 ## Article submit gate
 seo_title, meta_description, focus_keyword, featured_media_id (≥1200×630 with alt), non-empty qc_checklist, category slug from `GET /categories` (labels like "sosial" are NOT slugs); min_words 800. Religious categories need `qc_checklist.islamic_validated=true` + quran/hadis/ulama reference. Service accounts must send `client_reference_id`; media upload needs alt + media_source_type.
+
+## Article pipeline: Unsplash → post → publish (one unit) — `scripts/yapsi_post.py`
+1. Write article (≥800 words, facts only from site/owner) to a JSON of ArticleInput fields + optional `cover_alt`.
+2. `yapsi_post.py search "<english query>"` → pick a REAL photo (not AI-looking), ≥1200×630, culturally fitting (Islamic/Indonesian). Vision may be down → say so, owner checks preview.
+3. `yapsi_post.py post art.json --photo <id>` → uploads 1600×900 crop with alt + photographer credit + `lisensi` note, triggers Unsplash download_location (API rule), creates DRAFT, runs QA.
+4. Fix QA warnings with `PATCH /articles/{id}` (seo_title ≤60, meta ≤160).
+5. Religious category: owner/ustadz validates dalil → sets `islamic_validated`; then `submit`. Human approves in panel. Then `publish` (publisher creds) or owner presses Terbitkan.
+- Creds: `/root/.credential/yapsi-landing.json` `{local-editor|local-publisher:{client_id,client_secret}}`, `/root/.credential/unsplash.json` `{access_key,...}` (chmod 600).
+- Cloudflare blocks default Python UA (403 code 1010) — script sends browser UA + Origin.
+- Fill `references[]` (quran needs translation, hadis needs grade) and give the category slug, not the label. Never set islamic_validated or approve yourself.
 
 ## Roles
 `editor-agent` = write/submit/media/qa; `publisher-worker` = publish/qa. `article:approve` is human-only — agent drafts, human approves. Keep `auto_publish_24h` off unless owner says otherwise. Secrets are stored hashed; owner regenerates in panel and drops them in a file, never via chat.
