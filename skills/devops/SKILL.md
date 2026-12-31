@@ -143,7 +143,7 @@ systemctl restart <project>
 
 - `references/geofeed-maintenance.md` — locate/edit/verify the YAPSI geofeed CSV (format, backup, Cloudflare cache-buster)
 - `references/database-port-discovery.md` — Non-standard DB port discovery patterns
-- `references/zerotier-selfhosted-controller.md` — list members/IPs via the controller API, check planet vs moon, consistency audit checklist
+- `references/zerotier-selfhosted-controller.md` — members/IPs via controller API, planet vs moon, consistency audit, safe restart (TIME-WAIT :9993 bind failure), moon auto-updater design for dynamic public IP
 - `references/freellmapi-docker-install.md` — FreeLLMAPI install on 397x-398x port range using `docker run` (bypasses Compose v1 + SDK 5.x conflict)
 - `references/freellmapi-multi-provider.md` — FreeLLMAPI provider matrix, free tiers, routing strategies
 - `templates/freellmapi-docker-run.sh` — Reusable `docker run` template for any port in 397x-398x range
