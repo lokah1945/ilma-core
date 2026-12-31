@@ -25,6 +25,13 @@ Controller host + SSH key: see MEMORY. Push multi-line scripts with `ssh host ba
 - Publish `jq 'del(.signingKey_SECRET)'` only.
 - Compare against INSTALLED moon (listmoons), require 2 IP sources agree, reject private/CGNAT, flock, silent when unchanged.
 
+## 3b. Distributing the moon to nodes
+- `zerotier-cli orbit <id> <ep>` returns `200 orbit OK` but the world was never fetched (listmoons empty for minutes). Installing the binary `000000<id>.moon` into node `moons.d` + safe restart -> `MOON DIRECT` at once. Distribute the file, not just the endpoint.
+- Controller publishes `moon.json` (no secret) AND the `.moon` next to it; self-heal with `cmp` vs installed.
+- Node fetch: controller ZT IP first (`http://<ctrl-zt-ip>/moon.json`), public domain as fallback: a site resolver returned NXDOMAIN for the whole domain, so first-nameserver NXDOMAIN silently killed the download.
+- Node updater: skip if `cmp` equal and endpoint in listmoons; else install, restart, verify, roll back on failure. Never log success without checking listmoons.
+- Legacy v7 nodes run an old updater with no self-update; they need a one-time manual update.
+
 ## 4. Restart safely
 - `cannot bind to local control interface port 9993` = TIME-WAIT sockets from local API clients (ztncui, autoapprove, cli); quick retries trip systemd start limit and controller stays DOWN.
 - Stop clients + zerotier-one -> wait until `ss -tan | grep ':9993 '` empty -> reset-failed -> start -> poll `zerotier-cli info` -> start clients.
