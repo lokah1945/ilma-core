@@ -37,7 +37,13 @@ Controller host + SSH key: see MEMORY. Push multi-line scripts with `ssh host ba
 - check-host UDP "timeout" is normal (ZT ignores junk); "Connection refused" = not forwarded.
 - Traceroute first to see NAT layers. Only report "not forwarded" after a source-agnostic, payload-unique probe sees nothing.
 
-## 6. Consistency checklist
+## 6. Client nodes (moon consumers)
+- Reach nodes via controller as ProxyJump (`ProxyJump ztc`, node ZT IPs from §1); keys from the GitHub `<user>.keys` list; match local key fingerprints with `ssh-keygen -yf k | ssh-keygen -lf -` instead of trial-and-error (many failed auths trip fail2ban).
+- Verify a node truly orbits: `zerotier-cli -j listmoons` non-empty and controller row shows MOON. Never trust updater logs: old scripts log "successful" without checking orbit.
+- Node updater fetching moon.json by domain can fail silently when the node's LAN resolver returns NXDOMAIN (first nameserver's NXDOMAIN is final); test `dig @<each nameserver>`. Fetching via the controller's ZT IP (`http://<ctrl-zt-ip>/moon.json`) avoids DNS.
+- `orbit` returning `200 orbit OK` does not mean the world was fetched; recheck listmoons after a few minutes.
+
+## 7. Consistency checklist
 - LAN route must match real subnet; each network's `via` must be controller's IP inside that network.
 - LAN via ZT needs MASQUERADE zt->LAN; persist with oneshot systemd unit using `iptables -C || -A`.
 - Remove non-moon junk in `moons.d/`; move stale deploy scripts to backup.
