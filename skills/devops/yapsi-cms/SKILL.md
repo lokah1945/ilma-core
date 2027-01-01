@@ -27,7 +27,10 @@ Follow `references/editorial-pipeline.md` (phases A→G: calendar+news context, 
 1. Write article (≥800 words; facts from site/owner or verified sources per editorial-pipeline.md) to a JSON of ArticleInput fields + optional `cover_alt`.
 2. `yapsi_post.py search "<english query>"` (several queries from the angle; score per editorial-pipeline §E; caption auto "Ilustrasi. Foto: … / Unsplash") → pick a REAL photo (not AI-looking), ≥1200×630, culturally fitting (Islamic/Indonesian). Vision may be down → say so, owner checks preview.
 3. `yapsi_post.py post art.json --photo <id>` → uploads 1600×900 crop with alt + photographer credit + `lisensi` note, triggers Unsplash download_location (API rule), creates DRAFT, runs QA.
-4. Fix QA warnings with `PATCH /articles/{id}` (seo_title ≤60, meta ≤160).
+0. Before writing/posting on request ("buat artikel", "post draft"), run `history` + look in `cache/scratch/editorial/<date>/` — a cron/background run may already have a draft in flight; posting again creates a duplicate.
+4. Fix QA warnings with `PATCH /articles/{id}` (seo_title ≤60, meta ≤160). Only DRAFT/REVISION_REQUESTED of service-created articles are patchable by the agent.
+- `qc_checklist` values must be boolean or string — numbers (e.g. `sources_count: 5`) are rejected 422; send `"5"`.
+- SEO backfill on PUBLISHED/legacy articles: agent gets 403 by design. Build values, validate them with `seo_problems()` from the script, verify every internal link slug exists, and hand the owner a ready-to-paste markdown (kategori, judul SEO, meta, keywords, intent, 'Baca juga' line, change_summary). Don't bypass via VPS storage.
 5. Religious category: owner/ustadz validates dalil → sets `islamic_validated`; then `submit`. Human approves in panel. Then `publish` (publisher creds) or owner presses Terbitkan.
 - Creds: `/root/.credential/yapsi-landing.json` `{local-editor|local-publisher:{client_id,client_secret}}`, `/root/.credential/unsplash.json` `{access_key,...}` (chmod 600).
 - Cloudflare blocks default Python UA (403 code 1010) — script sends browser UA + Origin.

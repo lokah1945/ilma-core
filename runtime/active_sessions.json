@@ -1,1 +1,1 @@
-{"entries": [{"lease_id": "c639d41a4bd448daabb26b4c66091438", "metadata": {"chat_id": "7153945592", "live_session_id": "agent:main:telegram:dm:7153945592", "platform": "telegram", "user_id": "7153945592"}, "pid": 1016, "process_start_time": 1798345477.63, "session_id": "agent:main:telegram:dm:7153945592", "started_at": 1798824699.1313882, "surface": "gateway:telegram", "updated_at": 1798824699.1313882}]}
+{"entries": []}
