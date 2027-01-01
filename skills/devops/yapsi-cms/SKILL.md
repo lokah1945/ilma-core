@@ -21,7 +21,7 @@ Custom Next.js 16 flat-file CMS (not WordPress). Source: `/root/project/yapsi-la
 seo_title, meta_description, focus_keyword, featured_media_id (≥1200×630 with alt), non-empty qc_checklist, category slug from `GET /categories` (labels like "sosial" are NOT slugs); min_words 800. Religious categories need `qc_checklist.islamic_validated=true` + quran/hadis/ulama reference. Service accounts must send `client_reference_id`; media upload needs alt + media_source_type.
 
 ## Daily editorial (cron 05:00 WIB, job "YAPSI Daily Editorial")
-Follow `references/editorial-pipeline.md` (phases A→G: calendar+news context, ≥3 scored candidates ≥80/100, multi-source research trail in `references[]`, angle, 5-pass edit + anti-slop, scored Unsplash pick ≥80, QC recorded in `qc_checklist`, draft only, report). Fixed dates: `references/calendar.md`. Editorial memory = the CMS: `yapsi_post.py history`. No article is a valid outcome.
+Follow `references/editorial-pipeline.md` (phases A→G: calendar+news context, ≥3 scored candidates ≥80/100, multi-source research trail in `references[]`, angle, 5-pass edit + anti-slop, scored Unsplash pick ≥80, QC recorded in `qc_checklist`, draft only, report). Fixed dates: `references/calendar.md`. Editorial memory = the CMS: `yapsi_post.py history`. SEO gate is automatic in `post` (`seo-check` to test, `seo-audit` for the site); agent cannot edit PUBLISHED articles (403, human admin only). No article is a valid outcome.
 
 ## Article pipeline: Unsplash → post → publish (one unit) — `scripts/yapsi_post.py`
 1. Write article (≥800 words; facts from site/owner or verified sources per editorial-pipeline.md) to a JSON of ArticleInput fields + optional `cover_alt`.

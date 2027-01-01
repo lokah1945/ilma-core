@@ -41,7 +41,8 @@ Quality over quantity: **no article is a valid outcome.** Never force a topic.
 
 ## F. Quality control (record results in `qc_checklist`)
 Put in qc_checklist (free-form allowed): `editorial_angle`, `article_type`, `target_reader`, `editorial_score` (number + short breakdown), `sources_count`, `primary_sources`, `fact_check` ("verified"/"partial: …"), `anti_slop_passed` true, `five_pass_edit` true, `seo_reviewed` true, `image_source` ("unsplash:<id>"), `visual_score`, `visual_direction`, `limitations`, `publish_recommendation`. Never set `islamic_validated`.
-SEO: focus_keyword natural in title/first 100 words/one H2; 2-4 secondary_keywords; search_intent; seo_title ≤60; meta_description ≤160 honest summary; slug short; internal_links to relevant existing YAPSI articles from `history`. No stuffing.
+SEO (auto-enforced: `post` runs `seo_problems()` and refuses to create the draft — run `yapsi_post.py seo-check art.json` first and fix until "SEO OK"). Always fill ALL of: `seo_title` ≤60, `meta_description` 70-160 (honest summary containing the keyword words), `focus_keyword` (words present in title, first ~100 words, meta; natural word order allowed), `secondary_keywords` 2-5, `search_intent` (informational for most articles; transactional for donation guides; navigational for reports/announcements), `slug` ≤75, `excerpt`, `category` slug, `internal_links` ≥1 = `/berita/<slug>/` of relevant articles from `history`, each ALSO linked inside the body (e.g. closing "Baca juga: [judul](/berita/<slug>/)"). One H2 may carry the keyword. No stuffing.
+Published articles can only be corrected by a human admin (service account → 403 by design, workflow.ts updateArticle). Never work around it; give the owner ready-to-paste values instead. Check the whole site with `yapsi_post.py seo-audit`.
 Gate fails (fact unverified, score <80, visual <70, anti-slop no) → do NOT create the draft; report why.
 
 ## G. Draft & report
