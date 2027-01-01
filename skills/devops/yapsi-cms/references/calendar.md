@@ -1,0 +1,47 @@
+# Editorial calendar — fixed dates (Gregorian)
+Movable dates (Hijri, Imlek, Nyepi, Waisak, Paskah, Kenaikan, Ramadan, Idul Fitri/Adha, Maulid, Isra Mi'raj, 1 Muharram, Asyura, Nisfu Sya'ban, Idul Adha/Tarwiyah/Arafah) → look up yearly (kemenag.go.id, SKB 3 Menteri). Before using any day below in an article, confirm its name/date from one official/credible source — this list is a reminder, not a citation.
+Angle hint = example of substance, not ceremony. ★ = strong fit for YAPSI (pendidikan Islam, anak/yatim, ZISWAF, keluarga).
+
+- 01-01 Tahun Baru
+- 01-03 Hari Amal Bakti Kemenag
+- 01-10 Hari Gerakan Satu Juta Pohon
+- 01-25 Hari Gizi Nasional ★ (gizi anak panti/keluarga prasejahtera)
+- 02-09 Hari Pers Nasional (literasi media keluarga)
+- 02-21 Hari Peduli Sampah Nasional (pesantren & pengelolaan sampah)
+- 03-08 Hari Perempuan Internasional
+- 03-22 Hari Air Sedunia (wudhu, hemat air)
+- 04-02 Hari Peduli Autisme Sedunia ★ (anak berkebutuhan khusus)
+- 04-07 Hari Kesehatan Sedunia
+- 04-21 Hari Kartini ★ (pendidikan perempuan, ulama perempuan)
+- 04-22 Hari Bumi
+- 04-23 Hari Buku Sedunia ★
+- 05-01 Hari Buruh
+- 05-02 Hari Pendidikan Nasional ★ (kesenjangan akses, peran guru)
+- 05-17 Hari Buku Nasional ★
+- 05-20 Hari Kebangkitan Nasional
+- 06-01 Hari Lahir Pancasila
+- 06-05 Hari Lingkungan Hidup Sedunia
+- 06-12 Hari Dunia Menentang Pekerja Anak ★
+- 06-29 Hari Keluarga Nasional ★
+- 07-23 Hari Anak Nasional ★★
+- 08-12 Hari Remaja Internasional
+- 08-17 HUT Kemerdekaan RI
+- 08-19 Hari Kemanusiaan Sedunia ★
+- 09-08 Hari Aksara Internasional ★
+- 09-09 Hari Olahraga Nasional
+- 10-01 Hari Kesaktian Pancasila
+- 10-02 Hari Batik Nasional
+- 10-05 Hari Guru Sedunia ★
+- 10-10 Hari Kesehatan Jiwa Sedunia ★ (kesehatan mental santri/anak)
+- 10-16 Hari Pangan Sedunia
+- 10-22 Hari Santri ★★ (sejarah Resolusi Jihad, transformasi pesantren)
+- 10-28 Hari Sumpah Pemuda
+- 11-10 Hari Pahlawan (ulama pejuang)
+- 11-12 Hari Kesehatan Nasional; Hari Ayah ★ (peran ayah dalam pengasuhan)
+- 11-20 Hari Anak Sedunia ★
+- 11-25 Hari Guru Nasional ★★
+- 12-03 Hari Disabilitas Internasional ★
+- 12-10 Hari HAM
+- 12-19 Hari Bela Negara
+- 12-22 Hari Ibu ★★ (pendidikan keluarga, ibu tunggal, bukan ucapan)
+- 12-26 Peringatan tsunami Aceh 2004 (kesiapsiagaan bencana)

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """YAPSI CMS: Unsplash image -> media upload -> article draft -> QA -> (submit) -> (publish).
 
-  yapsi_post.py search "muslim prayer sunset"            # list Unsplash candidates
+  yapsi_post.py history                                  # all articles: date, status, category, keyword, angle (anti-repetition)
+  yapsi_post.py search "muslim prayer sunset"            # list Unsplash candidates (size check + preview url)
+  yapsi_post.py seo-check article.json                   # SEO gate offline (also enforced automatically by `post`)
+  yapsi_post.py seo-audit                                # SEO problems of every article in the CMS
   yapsi_post.py post article.json --photo <unsplash_id>  # upload cover + create draft + QA
   yapsi_post.py qa <article_id>
   yapsi_post.py submit <article_id>                      # needs qc_checklist.islamic_validated=true for religious cats
@@ -44,17 +47,64 @@ def api(method, path, tok, body=None, **kw):
 
 
 def search(q):
-    r = unsplash("/search/photos?" + urllib.parse.urlencode({"query": q, "per_page": 10, "orientation": "landscape"}))
+    r = unsplash("/search/photos?" + urllib.parse.urlencode({"query": q, "per_page": 15, "orientation": "landscape"}))
     for p in r["results"]:
-        print(p["id"], f'{p["width"]}x{p["height"]}', p["user"]["name"], "|", p.get("alt_description"), "|", p["links"]["html"])
+        ok = "OK" if p["width"] >= 1200 and p["height"] >= 630 else "SMALL"
+        print(p["id"], f'{p["width"]}x{p["height"]}', ok, p["user"]["name"], "|", p.get("alt_description"),
+              "|", (p.get("description") or "")[:80], "|", p["urls"]["small"], "|", p["links"]["html"])
 
 
-def upload_photo(tok, pid, slug, alt=None):
+def history(tok):
+    """Editorial memory = CMS itself: every article keeps category, keywords, references, qc_checklist."""
+    page = 1
+    while True:
+        r = api("GET", f"/articles?per_page=50&page={page}&sort=-created_at", tok)
+        for a in r["items"]:
+            q = a.get("qc_checklist") or {}
+            print((a.get("created_at") or a.get("date") or "")[:10], a.get("status") or (a.get("editorial") or {}).get("state"),
+                  a.get("category"), "|", a.get("title"), "| kw:", a.get("focus_keyword"), "| tags:", ",".join(a.get("tags") or []),
+                  "| angle:", q.get("editorial_angle", ""), "| img:", q.get("image_source", ""))
+        if page >= r["pagination"]["total_pages"]:
+            return
+        page += 1
+
+
+def seo_problems(a):
+    """Hard SEO gate run before any draft is created; returns list of problems (empty = OK)."""
+    p, kw = [], (a.get("focus_keyword") or "").lower().strip()
+    body = (a.get("content_markdown") or a.get("content_html") or "").lower()
+    for f in ("seo_title", "meta_description", "focus_keyword", "slug", "category", "excerpt"):
+        if not a.get(f):
+            p.append(f + " kosong")
+    if len(a.get("seo_title") or "") > 60: p.append("seo_title > 60")
+    if not 70 <= len(a.get("meta_description") or "") <= 160: p.append("meta_description harus 70-160 karakter")
+    if not 2 <= len(a.get("secondary_keywords") or []) <= 5: p.append("secondary_keywords harus 2-5")
+    if a.get("search_intent") not in ("informational", "transactional", "navigational"): p.append("search_intent kosong/salah")
+    if not a.get("internal_links"): p.append("internal_links kosong (ambil dari `history`, format /berita/<slug>/)")
+    if not all(str(l).startswith("/berita/") and str(l) in body for l in a.get("internal_links") or []):
+        p.append("internal_links harus /berita/<slug>/ dan benar-benar ditautkan di isi artikel")
+    has = lambda text: all(w in text for w in kw.split())  # all keyword words, any order: natural Indonesian, no exact-phrase stuffing
+    if kw and not has((a.get("title") or "").lower() + " " + (a.get("seo_title") or "").lower()): p.append("focus_keyword tidak ada di title/seo_title")
+    if kw and not has(body[:900]): p.append("focus_keyword tidak muncul di ~100 kata pertama")
+    if kw and not has((a.get("meta_description") or "").lower()): p.append("focus_keyword tidak ada di meta_description")
+    if len(a.get("slug") or "") > 75: p.append("slug terlalu panjang (>75)")
+    return p
+
+
+def seo_audit(tok):
+    r = api("GET", "/articles?per_page=50", tok)
+    for x in r["items"]:
+        f = api("GET", "/articles/" + x["id"], tok)
+        f = f.get("article", f)
+        print(f.get("status"), f["id"], f["slug"][:50], "->", "; ".join(seo_problems(f)) or "OK")
+
+
+def upload_photo(tok, pid, slug, alt=None, caption=None):
     p = unsplash("/photos/" + pid)
     unsplash(urllib.parse.urlparse(p["links"]["download_location"]).path + "?" + urllib.parse.urlparse(p["links"]["download_location"]).query)  # Unsplash API rule: count the download
     img = urllib.request.urlopen(urllib.request.Request(p["urls"]["raw"] + "&w=1600&h=900&fit=crop&fm=jpg&q=82", headers={"User-Agent": UA})).read()
     fields = {"alt": alt or (p.get("alt_description") or "").capitalize(),
-              "caption": f'Foto: {p["user"]["name"]} / Unsplash',
+              "caption": caption or f'Ilustrasi. Foto: {p["user"]["name"]} / Unsplash',  # stock photo must never look like event documentation
               "media_source_type": "lisensi",
               "media_source_note": f'Unsplash License — {p["links"]["html"]} ({p["user"]["name"]})',
               "slug": slug}
@@ -68,12 +118,23 @@ def main(a):
     cmd = a[0] if a else ""
     if cmd == "search":
         return search(" ".join(a[1:]))
+    if cmd == "history":
+        return history(token("local-editor"))
+    if cmd == "seo-audit":
+        return seo_audit(token("local-editor"))
+    if cmd == "seo-check":
+        pr = seo_problems(json.load(open(a[1])))
+        print("\n".join(pr) or "SEO OK")
+        sys.exit(1 if pr else 0)
     if cmd == "post":
         art = json.load(open(a[1]))
         assert art.get("title") and art.get("category") and art.get("client_reference_id"), "title, category, client_reference_id wajib"
+        if seo_problems(art):
+            sys.exit("SEO GATE GAGAL (draft tidak dibuat):\n- " + "\n- ".join(seo_problems(art)))
+        art.setdefault("qc_checklist", {})["seo_gate"] = True
         tok = token("local-editor")
         if "--photo" in a:
-            m = upload_photo(tok, a[a.index("--photo") + 1], art.get("slug", "cover"), art.pop("cover_alt", None))
+            m = upload_photo(tok, a[a.index("--photo") + 1], art.get("slug", "cover"), art.pop("cover_alt", None), art.pop("cover_caption", None))
             art["featured_media_id"] = m["id"]
             print("media", m["id"], m["width"], m["height"])
         art.setdefault("publish_mode", "MANUAL_APPROVAL")

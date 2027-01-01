@@ -103,7 +103,69 @@
         "kind": "on_time"
       },
       "failure_streak": 0
+    },
+    {
+      "id": "3df25dbbde91",
+      "name": "YAPSI Daily Editorial",
+      "prompt": "Jalankan pipeline editorial harian YAPSI Darussalam (www.yapsidarussalam.or.id) dengan mengikuti PERSIS /root/.hermes/profiles/ilma/skills/devops/yapsi-cms/references/editorial-pipeline.md (fase A→G) dan calendar.md di folder yang sama. Baca kedua file itu dulu. Script: python3 /root/.hermes/profiles/ilma/skills/devops/yapsi-cms/scripts/yapsi_post.py (history | search | post | qa | submit). Riset wajib pakai web_search + web_extract dari sumber nyata; jangan menulis dari ingatan model; jangan mengarang referensi. Minimal 3 kandidat topik dengan skor; hanya lanjut bila skor >=80 dan lolos veto. Tidak ada artikel = hasil yang sah. Hasil maksimal: DRAFT dengan publish_mode MANUAL_APPROVAL. DILARANG approve, publish, mengubah editorial-settings, atau mengisi islamic_validated. Tulis file kerja di /root/.hermes/profiles/ilma/cache/scratch/editorial/YYYY-MM-DD/. Respons akhir = DAILY EDITORIAL REPORT sesuai template di editorial-pipeline.md, dalam Bahasa Indonesia, ringkas. Gunakan output run sebelumnya (continuity) untuk menghindari topik berulang dan mengecek draft >24 jam.",
+      "skills": [
+        "yapsi-cms",
+        "humanizer"
+      ],
+      "skill": "yapsi-cms",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": [
+        "self"
+      ],
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 5 * * *",
+        "display": "0 5 * * *"
+      },
+      "schedule_display": "0 5 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2027-01-02T00:06:03.086847+07:00",
+      "next_run_at": "2027-01-02T05:00:00+07:00",
+      "last_run_at": "2027-01-02T00:09:10.841424+07:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "telegram:7153945592",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "7153945592",
+        "chat_name": "Huda Choirul Anam",
+        "thread_id": null,
+        "user_id": "7153945592",
+        "scope_id": null
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "attach_to_session": true,
+      "timezone": "Asia/Jakarta",
+      "catch_up": false,
+      "fire_claim": null,
+      "canonical_completions": [
+        "983d03189a46427e84660b188fef20cc"
+      ]
     }
   ],
-  "updated_at": "2027-01-02T00:01:07.928492+07:00"
+  "updated_at": "2027-01-02T00:09:31.139400+07:00"
 }

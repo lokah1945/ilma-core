@@ -20,9 +20,12 @@ Custom Next.js 16 flat-file CMS (not WordPress). Source: `/root/project/yapsi-la
 ## Article submit gate
 seo_title, meta_description, focus_keyword, featured_media_id (≥1200×630 with alt), non-empty qc_checklist, category slug from `GET /categories` (labels like "sosial" are NOT slugs); min_words 800. Religious categories need `qc_checklist.islamic_validated=true` + quran/hadis/ulama reference. Service accounts must send `client_reference_id`; media upload needs alt + media_source_type.
 
+## Daily editorial (cron 05:00 WIB, job "YAPSI Daily Editorial")
+Follow `references/editorial-pipeline.md` (phases A→G: calendar+news context, ≥3 scored candidates ≥80/100, multi-source research trail in `references[]`, angle, 5-pass edit + anti-slop, scored Unsplash pick ≥80, QC recorded in `qc_checklist`, draft only, report). Fixed dates: `references/calendar.md`. Editorial memory = the CMS: `yapsi_post.py history`. No article is a valid outcome.
+
 ## Article pipeline: Unsplash → post → publish (one unit) — `scripts/yapsi_post.py`
-1. Write article (≥800 words, facts only from site/owner) to a JSON of ArticleInput fields + optional `cover_alt`.
-2. `yapsi_post.py search "<english query>"` → pick a REAL photo (not AI-looking), ≥1200×630, culturally fitting (Islamic/Indonesian). Vision may be down → say so, owner checks preview.
+1. Write article (≥800 words; facts from site/owner or verified sources per editorial-pipeline.md) to a JSON of ArticleInput fields + optional `cover_alt`.
+2. `yapsi_post.py search "<english query>"` (several queries from the angle; score per editorial-pipeline §E; caption auto "Ilustrasi. Foto: … / Unsplash") → pick a REAL photo (not AI-looking), ≥1200×630, culturally fitting (Islamic/Indonesian). Vision may be down → say so, owner checks preview.
 3. `yapsi_post.py post art.json --photo <id>` → uploads 1600×900 crop with alt + photographer credit + `lisensi` note, triggers Unsplash download_location (API rule), creates DRAFT, runs QA.
 4. Fix QA warnings with `PATCH /articles/{id}` (seo_title ≤60, meta ≤160).
 5. Religious category: owner/ustadz validates dalil → sets `islamic_validated`; then `submit`. Human approves in panel. Then `publish` (publisher creds) or owner presses Terbitkan.

@@ -17,6 +17,8 @@ Reference guides for ILMA's writing capability across blog, video script, and lo
 - `xai-image-generation.md` — xAI image generation integration
 - `github-profile-readme.md` — Owner's GitHub profile/career README: structure, role positioning, no fabricated claims
 
+News/editorial articles for YAPSI (research, anti-slop edit, Unsplash, CMS draft): use skill `yapsi-cms` → `references/editorial-pipeline.md`.
+
 ## Usage
 
 Load this skill for writing tasks: blog posts, video scripts, documentation, SEO content. Follow the deliverable structure and outline architecture for consistent quality.
