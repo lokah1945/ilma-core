@@ -38,6 +38,8 @@ Follow `references/editorial-pipeline.md` (phases A→G: calendar+news context, 
 - Already-published articles (SEO backfill, cover replacement, audits): `references/legacy-maintenance.md`.
 5. Religious category: owner/ustadz validates dalil → sets `islamic_validated`; then `submit`. Human approves in panel. Then `publish` (publisher creds) or owner presses Terbitkan.
 - Creds: `/root/.credential/yapsi-landing.json` `{local-editor|local-publisher:{client_id,client_secret}}`, `/root/.credential/unsplash.json` `{access_key,...}` (chmod 600).
+- Unsplash guidelines (hotlink + UTM credit, OG stays local — owner rule): `upload_photo` sends `unsplash` metadata; design, verification and `backfill-unsplash` in `references/unsplash-compliance.md`.
+- Bulk work that must wait for quota (e.g. Unsplash reset): a disposable `no_agent` cron script every 15m that stays silent (no stdout) until it can run, skips already-done items, then removes its own job (`hermes -p ilma cron remove <id>`) and file and prints one report.
 - Unsplash key is demo tier: 50 requests/hour (each search AND each upload = 2 calls: photo + download_location). Bulk jobs: batch searches, expect 403 "Rate Limit Exceeded", resume after ~1h.
 - Cloudflare blocks default Python UA (403 code 1010) — script sends browser UA + Origin.
 - References schema (QA-enforced): quran `ref` "QS. Al-Isra: 1" + translation; hadis `ref` = nomor + `grade` ∈ sahih|hasan|dhaif (put "hasan sahih (al-Albani)" in note); ulama needs `author` (a real person — site syarah teams → type website); regulasi needs `ref` nomor.

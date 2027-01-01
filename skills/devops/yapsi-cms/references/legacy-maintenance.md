@@ -13,5 +13,5 @@ Build values per article from its own content (never invent figures), validate w
 ## Cover replacement
 1. Search all articles' queries in one batch (Unsplash demo key = 50 req/h; search = 1 call, upload = 2 calls). Prefer Indonesian photographer/location/description; vision may fail → pick from metadata and tell owner to preview.
 2. Upload picks to media library only: `upload_photo(tok, pid, "cover-<slug>", alt)` (editor role may upload; no article change). Name files `cover-<slug>.jpg` so the owner finds them.
-3. On 403 Rate Limit: list already-uploaded via `GET /media`, then schedule a one-shot cron (`in 65m`, toolsets terminal) that uploads the rest with an exact self-contained script.
+3. On 403 Rate Limit: use a disposable watcher, not a blind one-shot: a `no_agent` cron script (`every 15m`) that (a) skips titles already in `GET /media` (idempotent), (b) checks `X-Ratelimit-Remaining` and exits silently (empty stdout = no message) while quota is short, (c) uploads the rest, then `hermes -p ilma cron remove <job id>` + deletes its own file and prints one report. Test the waiting path once by hand (silent, exit 0) before relying on it.
 4. Owner: Koreksi → Gambar Utama → `cover-<slug>.jpg`, change_summary "Mengganti gambar sampul". Unused uploads can be deleted from the library harmlessly.

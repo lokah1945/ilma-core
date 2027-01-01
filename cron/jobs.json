@@ -167,38 +167,38 @@
       ]
     },
     {
-      "id": "bfb3df71ee4d",
-      "name": "YAPSI cover upload sisa (one-shot)",
-      "prompt": "Unggah 4 foto sampul Unsplash yang tersisa ke media library CMS YAPSI. Jalankan persis ini (jangan ubah artikel apa pun, jangan approve/publish):\n\ncd /root/.hermes/profiles/ilma/skills/devops/yapsi-cms/scripts && python3 - <<'EOF'\nexec(open('yapsi_post.py').read().replace('if __name__ == \"__main__\":','if 0:'))\nS={'Pelestarian Lingkungan':('kxw6-fJSmtI','pelestarian-lingkungan','Perempuan berhijab kuning berdiri di samping tanaman hijau'),\n'Literasi Anak Usia Dini':('AxvUeiWAxpI','literasi-anak-usia-dini','Seorang ayah membaca buku bersama anak perempuannya'),\n'Peran Pesantren':('47EwQ_mPUmY','peran-pesantren','Sekelompok santri duduk bersama di lantai'),\n'Tabligh Akbar Keluarga Sakinah':('izg-A7qKjo0','tabligh-akbar-keluarga-sakinah','Jamaah majelis duduk bersama menghadap layar saat kajian')}\nt=token('local-editor')\nfor k,(p,s,a) in S.items():\n    m=upload_photo(t,p,'cover-'+s,a); print(k,'|',m['id'],m.get('width'),m.get('height'),'| https://unsplash.com/photos/'+p)\nEOF\n\nJika kena 403 Rate Limit, laporkan saja dan berhenti. Balas ringkas dalam Bahasa Indonesia: daftar artikel -> nama file media (cover-<slug>.jpg) -> link Unsplash. Instruksi untuk owner: di panel, buka artikel, Koreksi, ganti Gambar Utama ke file cover-<slug>.jpg, change_summary 'Mengganti gambar sampul'.",
+      "id": "3360f8fc61bd",
+      "name": "YAPSI cover backfill (disposable)",
+      "prompt": "Disposable: upload 4 YAPSI covers when Unsplash quota is back; self-removes.",
       "skills": [],
       "skill": null,
       "model": null,
       "provider": null,
       "base_url": null,
-      "script": null,
-      "no_agent": false,
+      "script": "yapsi_cover_backfill.py",
+      "no_agent": true,
       "monitor_script": null,
       "monitor_url": null,
       "monitor_state": null,
       "context_from": null,
       "schedule": {
-        "kind": "once",
-        "run_at": "2027-01-02T02:31:32.308571+07:00",
-        "display": "once in 65m"
+        "kind": "interval",
+        "minutes": 15,
+        "display": "every 15m"
       },
-      "schedule_display": "once in 65m",
+      "schedule_display": "every 15m",
       "repeat": {
-        "times": 1,
-        "completed": 0
+        "times": null,
+        "completed": 1
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2027-01-02T01:26:32.308703+07:00",
-      "next_run_at": "2027-01-02T02:31:32.308571+07:00",
-      "last_run_at": null,
-      "last_status": null,
+      "created_at": "2027-01-02T01:38:24.936432+07:00",
+      "next_run_at": "2027-01-02T02:08:59.040009+07:00",
+      "last_run_at": "2027-01-02T01:53:59.040009+07:00",
+      "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
@@ -213,11 +213,16 @@
         "user_id": "7153945592",
         "scope_id": null
       },
-      "enabled_toolsets": [
-        "terminal"
-      ],
-      "workdir": null
+      "enabled_toolsets": null,
+      "workdir": null,
+      "last_dispatch": {
+        "scheduled_at": "2027-01-02T01:53:24.954753+07:00",
+        "dispatched_at": "2027-01-02T01:53:53.677661+07:00",
+        "lateness_seconds": 28.7,
+        "kind": "on_time"
+      },
+      "fire_claim": null
     }
   ],
-  "updated_at": "2027-01-02T01:26:32.329329+07:00"
+  "updated_at": "2027-01-02T01:53:59.042089+07:00"
 }

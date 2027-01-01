@@ -1,0 +1,15 @@
+# Unsplash API guidelines vs YAPSI (needed for demo 50 req/h → production 1000 req/h)
+
+Source: help.unsplash.com/en/articles/2511245-unsplash-api-guidelines (+ sub-pages hotlinking, attribution, triggering-a-download, high-quality-authentic). Applications not clearly meeting ALL guidelines are rejected.
+
+| Guideline | Current YAPSI state |
+|---|---|
+| Hotlink `photo.urls.*` (images.unsplash.com) for every display | FAILS: `upload_photo()` re-hosts under `/uploads/<hash>.jpg`. Fix = store `urls.raw` and render `raw&w=1600&h=900&fit=crop`, or ask partnerships@unsplash.com for a photo-views beacon. CMS QA rejects external body images (`external_image`) and OG image must be handled too. |
+| Trigger `links.download_location` when chosen | OK (script calls it, authorized, keeps ixid). |
+| Attribute photographer + Unsplash, link to profile with `?utm_source=<app>&utm_medium=referral` | FAILS: caption is stored in media but `components/views/artikel.tsx` renders only `<img>`; media lacks photographer profile URL. |
+| Keys confidential | OK (server-side only). |
+| App name/logo not 'Unsplash'; no selling; no Unsplash clone; no user dev accounts | OK / app name unverified (dashboard). |
+| Non-automated, authentic; no API abuse | RISK: daily agent pipeline. Argue human approval per draft; avoid burst searches. |
+
+Audit method: curl a live article page and grep for `images.unsplash.com`, `Unsplash`, photographer name, `utm_source` — the rendered HTML is the evidence, not the stored caption.
+Fixing = site code change + release (see SKILL.md Release) → get owner go-ahead; test on local staging with prod data copy. Existing self-hosted covers stay license-legal (Unsplash License allows it); only the rate-limit application needs hotlinking.

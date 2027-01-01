@@ -13,7 +13,7 @@
 article.json = ArticleInput fields (title, slug, content_markdown, category slug, seo_title<=60,
 meta_description<=160, focus_keyword, references[], qc_checklist, client_reference_id...).
 """
-import json, sys, uuid, urllib.request, urllib.parse, urllib.error
+import json, re, sys, uuid, urllib.request, urllib.parse, urllib.error
 
 CRED = "/root/.credential/"
 BASE = "https://www.yapsidarussalam.or.id"
@@ -99,6 +99,27 @@ def seo_audit(tok):
         print(f.get("status"), f["id"], f["slug"][:50], "->", "; ".join(seo_problems(f)) or "OK")
 
 
+def unsplash_meta(p):
+    return {"id": p["id"], "raw": p["urls"]["raw"], "name": p["user"]["name"], "username": p["user"]["username"]}
+
+
+def backfill_unsplash(tok):
+    """Add hotlink/credit metadata to older Unsplash media. 1 API call each; download already counted at upload.
+    Media used by PUBLISHED articles return 403 for the agent (by design) -> listed for the owner."""
+    items = api("GET", "/media?per_page=100", tok)
+    for m in items.get("items", items):
+        note = (m.get("media_source") or {}).get("note", "")
+        pid = re.search(r"unsplash\.com/photos/(?:[\w-]*-)?([\w-]{11})\b", note)
+        if not pid or m.get("unsplash"):
+            continue
+        meta = unsplash_meta(unsplash("/photos/" + pid.group(1)))
+        try:
+            api("PATCH", "/media/" + m["id"], tok, {"unsplash": meta})
+            print("OK     ", m.get("title"), pid.group(1))
+        except SystemExit as e:
+            print("SKIP   ", m.get("title"), pid.group(1), "->", str(e)[:120])
+
+
 def upload_photo(tok, pid, slug, alt=None, caption=None):
     p = unsplash("/photos/" + pid)
     unsplash(urllib.parse.urlparse(p["links"]["download_location"]).path + "?" + urllib.parse.urlparse(p["links"]["download_location"]).query)  # Unsplash API rule: count the download
@@ -107,7 +128,8 @@ def upload_photo(tok, pid, slug, alt=None, caption=None):
               "caption": caption or f'Ilustrasi. Foto: {p["user"]["name"]} / Unsplash',  # stock photo must never look like event documentation
               "media_source_type": "lisensi",
               "media_source_note": f'Unsplash License — {p["links"]["html"]} ({p["user"]["name"]})',
-              "slug": slug}
+              "slug": slug,
+              "unsplash": json.dumps(unsplash_meta(p))}  # site hotlinks + credits from this (Unsplash API guidelines)
     b = uuid.uuid4().hex
     body = b"".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
     body += f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="{slug}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + img + f"\r\n--{b}--\r\n".encode()
@@ -120,6 +142,8 @@ def main(a):
         return search(" ".join(a[1:]))
     if cmd == "history":
         return history(token("local-editor"))
+    if cmd == "backfill-unsplash":
+        return backfill_unsplash(token("local-editor"))
     if cmd == "seo-audit":
         return seo_audit(token("local-editor"))
     if cmd == "seo-check":
