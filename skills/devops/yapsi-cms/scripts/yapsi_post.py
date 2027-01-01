@@ -63,7 +63,7 @@ def history(tok):
             q = a.get("qc_checklist") or {}
             print((a.get("created_at") or a.get("date") or "")[:10], a.get("status") or (a.get("editorial") or {}).get("state"),
                   a.get("category"), "|", a.get("title"), "| kw:", a.get("focus_keyword"), "| tags:", ",".join(a.get("tags") or []),
-                  "| angle:", q.get("editorial_angle", ""), "| img:", q.get("image_source", ""))
+                  "| origin:", q.get("origin", ""), "| angle:", q.get("editorial_angle", ""), "| img:", q.get("image_source", ""))
         if page >= r["pagination"]["total_pages"]:
             return
         page += 1

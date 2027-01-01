@@ -2,6 +2,12 @@
 
 Site audience: donatur, wali santri, masyarakat Muslim Indonesia; lembaga = yayasan pendidikan Islam + panti asuhan + amil zakat (Darussalam). Every article must serve them.
 Quality over quantity: **no article is a valid outcome.** Never force a topic.
+Quota (owner rule):
+- Mode from `date` at start: 05:00–05:59 WIB = SCHEDULED, any other time = MANUAL (owner asked in chat / manual run).
+- SCHEDULED: max 1 article per day. Skip only if `history` shows an article created today with `origin: scheduled`.
+- MANUAL: no cap — produce as many as the owner asked (each its own topic, no repeats). Articles made earlier today never block a manual run.
+- Always set `qc_checklist.origin` = "scheduled" or "manual".
+- Besides the quota, skip only when no candidate scores ≥80 or every candidate repeats a recent topic. Follow only rules written here; do not invent extra ones.
 
 ## A. Context discovery
 1. `date` (WIB). Look at today AND the next 21 days (plan ahead; an article for a day that is 3-10 days out is often better than a same-day one).

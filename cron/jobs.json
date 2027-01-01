@@ -140,7 +140,7 @@
       "paused_reason": null,
       "created_at": "2027-01-02T00:06:03.086847+07:00",
       "next_run_at": "2027-01-02T05:00:00+07:00",
-      "last_run_at": "2027-01-02T00:09:10.841424+07:00",
+      "last_run_at": "2027-01-02T01:19:52.572363+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -163,9 +163,61 @@
       "catch_up": false,
       "fire_claim": null,
       "canonical_completions": [
-        "983d03189a46427e84660b188fef20cc"
+        "4f55be50492a4159937852e098472bed"
       ]
+    },
+    {
+      "id": "bfb3df71ee4d",
+      "name": "YAPSI cover upload sisa (one-shot)",
+      "prompt": "Unggah 4 foto sampul Unsplash yang tersisa ke media library CMS YAPSI. Jalankan persis ini (jangan ubah artikel apa pun, jangan approve/publish):\n\ncd /root/.hermes/profiles/ilma/skills/devops/yapsi-cms/scripts && python3 - <<'EOF'\nexec(open('yapsi_post.py').read().replace('if __name__ == \"__main__\":','if 0:'))\nS={'Pelestarian Lingkungan':('kxw6-fJSmtI','pelestarian-lingkungan','Perempuan berhijab kuning berdiri di samping tanaman hijau'),\n'Literasi Anak Usia Dini':('AxvUeiWAxpI','literasi-anak-usia-dini','Seorang ayah membaca buku bersama anak perempuannya'),\n'Peran Pesantren':('47EwQ_mPUmY','peran-pesantren','Sekelompok santri duduk bersama di lantai'),\n'Tabligh Akbar Keluarga Sakinah':('izg-A7qKjo0','tabligh-akbar-keluarga-sakinah','Jamaah majelis duduk bersama menghadap layar saat kajian')}\nt=token('local-editor')\nfor k,(p,s,a) in S.items():\n    m=upload_photo(t,p,'cover-'+s,a); print(k,'|',m['id'],m.get('width'),m.get('height'),'| https://unsplash.com/photos/'+p)\nEOF\n\nJika kena 403 Rate Limit, laporkan saja dan berhenti. Balas ringkas dalam Bahasa Indonesia: daftar artikel -> nama file media (cover-<slug>.jpg) -> link Unsplash. Instruksi untuk owner: di panel, buka artikel, Koreksi, ganti Gambar Utama ke file cover-<slug>.jpg, change_summary 'Mengganti gambar sampul'.",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2027-01-02T02:31:32.308571+07:00",
+        "display": "once in 65m"
+      },
+      "schedule_display": "once in 65m",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2027-01-02T01:26:32.308703+07:00",
+      "next_run_at": "2027-01-02T02:31:32.308571+07:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "telegram:7153945592",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "7153945592",
+        "chat_name": "Huda Choirul Anam",
+        "thread_id": null,
+        "user_id": "7153945592",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null
     }
   ],
-  "updated_at": "2027-01-02T00:09:31.139400+07:00"
+  "updated_at": "2027-01-02T01:26:32.329329+07:00"
 }

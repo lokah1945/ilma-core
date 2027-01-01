@@ -23,17 +23,24 @@ seo_title, meta_description, focus_keyword, featured_media_id (≥1200×630 with
 ## Daily editorial (cron 05:00 WIB, job "YAPSI Daily Editorial")
 Follow `references/editorial-pipeline.md` (phases A→G: calendar+news context, ≥3 scored candidates ≥80/100, multi-source research trail in `references[]`, angle, 5-pass edit + anti-slop, scored Unsplash pick ≥80, QC recorded in `qc_checklist`, draft only, report). Fixed dates: `references/calendar.md`. Editorial memory = the CMS: `yapsi_post.py history`. SEO gate is automatic in `post` (`seo-check` to test, `seo-audit` for the site); agent cannot edit PUBLISHED articles (403, human admin only). No article is a valid outcome.
 
+## Owner requests an article ("buat artikel", "post draft", "N artikel")
+- Check first: `history` + `cache/scratch/editorial/<date>/` — a cron/background run may already have a draft in flight; posting again duplicates. Report progress from those files when asked "ada proses berjalan?".
+- Produce via `cronjob run` of "YAPSI Daily Editorial" (same full pipeline + report). Quota: scheduled 05:00 run = max 1/day; manual = as many as asked (mode decided by start time, `qc_checklist.origin`).
+- Put any durable rule into `references/editorial-pipeline.md`, not into the run's transient `prompt` — it did not reach the job. A cron agent that skips with a reason not written in the skill has invented a rule: add an explicit counter-rule to the pipeline and rerun.
+- A suspiciously short run (few API calls, <1 min) means phases were skipped — read `cron/output/<job>/` before relaying the report.
+
 ## Article pipeline: Unsplash → post → publish (one unit) — `scripts/yapsi_post.py`
 1. Write article (≥800 words; facts from site/owner or verified sources per editorial-pipeline.md) to a JSON of ArticleInput fields + optional `cover_alt`.
 2. `yapsi_post.py search "<english query>"` (several queries from the angle; score per editorial-pipeline §E; caption auto "Ilustrasi. Foto: … / Unsplash") → pick a REAL photo (not AI-looking), ≥1200×630, culturally fitting (Islamic/Indonesian). Vision may be down → say so, owner checks preview.
-3. `yapsi_post.py post art.json --photo <id>` → uploads 1600×900 crop with alt + photographer credit + `lisensi` note, triggers Unsplash download_location (API rule), creates DRAFT, runs QA.
-0. Before writing/posting on request ("buat artikel", "post draft"), run `history` + look in `cache/scratch/editorial/<date>/` — a cron/background run may already have a draft in flight; posting again creates a duplicate.
-4. Fix QA warnings with `PATCH /articles/{id}` (seo_title ≤60, meta ≤160). Only DRAFT/REVISION_REQUESTED of service-created articles are patchable by the agent.
+3. `yapsi_post.py seo-check art.json` until "SEO OK", then `post art.json --photo <id>` → SEO gate, uploads 1600×900 crop with alt + credit + `lisensi` note, fires Unsplash download_location, creates DRAFT, runs QA. If post fails after the upload, reuse that media id (no duplicate uploads).
+4. Fix QA warnings with `PATCH /articles/{id}`. Only DRAFT/REVISION_REQUESTED of service-created articles are patchable by the agent.
 - `qc_checklist` values must be boolean or string — numbers (e.g. `sources_count: 5`) are rejected 422; send `"5"`.
-- SEO backfill on PUBLISHED/legacy articles: agent gets 403 by design. Build values, validate them with `seo_problems()` from the script, verify every internal link slug exists, and hand the owner a ready-to-paste markdown (kategori, judul SEO, meta, keywords, intent, 'Baca juga' line, change_summary). Don't bypass via VPS storage.
+- Already-published articles (SEO backfill, cover replacement, audits): `references/legacy-maintenance.md`.
 5. Religious category: owner/ustadz validates dalil → sets `islamic_validated`; then `submit`. Human approves in panel. Then `publish` (publisher creds) or owner presses Terbitkan.
 - Creds: `/root/.credential/yapsi-landing.json` `{local-editor|local-publisher:{client_id,client_secret}}`, `/root/.credential/unsplash.json` `{access_key,...}` (chmod 600).
+- Unsplash key is demo tier: 50 requests/hour (each search AND each upload = 2 calls: photo + download_location). Bulk jobs: batch searches, expect 403 "Rate Limit Exceeded", resume after ~1h.
 - Cloudflare blocks default Python UA (403 code 1010) — script sends browser UA + Origin.
+- References schema (QA-enforced): quran `ref` "QS. Al-Isra: 1" + translation; hadis `ref` = nomor + `grade` ∈ sahih|hasan|dhaif (put "hasan sahih (al-Albani)" in note); ulama needs `author` (a real person — site syarah teams → type website); regulasi needs `ref` nomor.
 - Fill `references[]` (quran needs translation, hadis needs grade) and give the category slug, not the label. Never set islamic_validated or approve yourself.
 
 ## Roles
