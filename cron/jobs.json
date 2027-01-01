@@ -165,64 +165,7 @@
       "canonical_completions": [
         "4f55be50492a4159937852e098472bed"
       ]
-    },
-    {
-      "id": "3360f8fc61bd",
-      "name": "YAPSI cover backfill (disposable)",
-      "prompt": "Disposable: upload 4 YAPSI covers when Unsplash quota is back; self-removes.",
-      "skills": [],
-      "skill": null,
-      "model": null,
-      "provider": null,
-      "base_url": null,
-      "script": "yapsi_cover_backfill.py",
-      "no_agent": true,
-      "monitor_script": null,
-      "monitor_url": null,
-      "monitor_state": null,
-      "context_from": null,
-      "schedule": {
-        "kind": "interval",
-        "minutes": 15,
-        "display": "every 15m"
-      },
-      "schedule_display": "every 15m",
-      "repeat": {
-        "times": null,
-        "completed": 1
-      },
-      "enabled": true,
-      "state": "scheduled",
-      "paused_at": null,
-      "paused_reason": null,
-      "created_at": "2027-01-02T01:38:24.936432+07:00",
-      "next_run_at": "2027-01-02T02:08:59.040009+07:00",
-      "last_run_at": "2027-01-02T01:53:59.040009+07:00",
-      "last_status": "ok",
-      "last_error": null,
-      "last_delivery_error": null,
-      "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
-      "deliver": "telegram:7153945592",
-      "origin": {
-        "platform": "telegram",
-        "chat_id": "7153945592",
-        "chat_name": "Huda Choirul Anam",
-        "thread_id": null,
-        "user_id": "7153945592",
-        "scope_id": null
-      },
-      "enabled_toolsets": null,
-      "workdir": null,
-      "last_dispatch": {
-        "scheduled_at": "2027-01-02T01:53:24.954753+07:00",
-        "dispatched_at": "2027-01-02T01:53:53.677661+07:00",
-        "lateness_seconds": 28.7,
-        "kind": "on_time"
-      },
-      "fire_claim": null
     }
   ],
-  "updated_at": "2027-01-02T01:53:59.042089+07:00"
+  "updated_at": "2027-01-02T02:10:09.417914+07:00"
 }
