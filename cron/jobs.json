@@ -139,7 +139,7 @@
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2027-01-02T00:06:03.086847+07:00",
-      "next_run_at": "2027-01-02T05:00:00+07:00",
+      "next_run_at": "2027-01-03T05:00:00+07:00",
       "last_run_at": "2027-01-02T01:19:52.572363+07:00",
       "last_status": "ok",
       "last_error": null,
@@ -161,11 +161,20 @@
       "attach_to_session": true,
       "timezone": "Asia/Jakarta",
       "catch_up": false,
-      "fire_claim": null,
+      "fire_claim": {
+        "at": "2027-01-02T05:02:57.763810+07:00",
+        "by": "debian:1016:a5b4489914264202a3145ed07b1d7a55"
+      },
       "canonical_completions": [
         "4f55be50492a4159937852e098472bed"
-      ]
+      ],
+      "last_dispatch": {
+        "scheduled_at": "2027-01-02T05:00:00+07:00",
+        "dispatched_at": "2027-01-02T05:00:53.677923+07:00",
+        "lateness_seconds": 53.7,
+        "kind": "on_time"
+      }
     }
   ],
-  "updated_at": "2027-01-02T02:10:09.417914+07:00"
+  "updated_at": "2027-01-02T05:02:57.765029+07:00"
 }
