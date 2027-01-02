@@ -1,0 +1,24 @@
+{
+  "timestamp": "2027-01-03T03:00:03.796594",
+  "ilma": {
+    "scripts": 326,
+    "script_lines": 97450,
+    "skills": 142,
+    "fabric": 0,
+    "total": 468
+  },
+  "ILMA": {
+    "scripts": 326,
+    "script_lines": 97450,
+    "skills": 142,
+    "fabric": 0,
+    "total": 468
+  },
+  "winner": {
+    "scripts": "ilma",
+    "skills": "ilma",
+    "fabric": "ilma",
+    "total": "ilma"
+  },
+  "ilma_lead": 0
+}
